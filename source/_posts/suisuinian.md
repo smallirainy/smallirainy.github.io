@@ -20,4 +20,4 @@ title: 第一篇碎碎念
 ——————————————————————————————————————————————
 #### wan               shi                   da                 ji              
 
-![GOODLUCK](source/images/lantern.jpg)
+![GOODLUCK](/images/lantern.jpg)
