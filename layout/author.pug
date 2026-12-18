@@ -1,0 +1,14 @@
+if theme.aside.card_author.enable
+  - const authorCard = theme.aside.card_author
+  .card-widget.coast-author
+    a.portrait(href=url_for('/about/') aria-label='关于 ' + config.author)
+      img(src=url_for(theme.avatar.img) alt=config.author width="84" height="84")
+    .coast-name= config.author
+    p= authorCard.description || config.description
+    .author-links
+      a(href=url_for('/about/')) 关于我
+        span(aria-hidden="true") ↗
+      if authorCard.button.enable
+        a(href=authorCard.button.link target="_blank" rel="noopener noreferrer")
+          i(class=authorCard.button.icon aria-hidden="true")
+          = authorCard.button.text

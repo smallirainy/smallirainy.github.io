@@ -1,5 +1,7 @@
 ---
 title: Hello World
+show_on_home: false
+description: Hexo 快速入门，记录新建文章、本地预览和站点生成的常用命令。
 date: 2026-06-07 00:00:00
 ---
 Welcome to [Hexo](https://hexo.io/)! This is your very first post. Check [documentation](https://hexo.io/docs/) for more info. If you get any problems when using Hexo, you can find the answer in [troubleshooting](https://hexo.io/docs/troubleshooting.html) or you can ask me on [GitHub](https://github.com/hexojs/hexo/issues).

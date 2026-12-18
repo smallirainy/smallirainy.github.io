@@ -1,5 +1,10 @@
 ---
 title: 第一篇碎碎念
+date: 2026-12-18 19:54:57
+categories: 生活随笔
+cover: /images/lantern.jpg
+top_img: /images/tree.jpg
+description: 剪贴板清空了，重新写吧。聊聊 Agent 项目和算法题，最后送你一盏大吉灯笼。
 ---
 ## 写了很多没保存下来……
 

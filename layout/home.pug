@@ -1,0 +1,33 @@
+extends includes/layout.pug
+
+block content
+  #recent-posts.coast-feed.nc
+    .feed-heading
+      h2
+        svg(width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true")
+          path(d="M3 21 17 7M7 17H5V12L14 3a5 5 0 0 1 7 7l-3 3h-5m3 2-3 3H7")
+        | 最新文章
+      a(href=url_for(config.archive_dir + '/')) 全部归档
+        span(aria-hidden="true") ↗
+    each post in page.posts.data
+      - const link = url_for(post.link || post.path)
+      - const summary = postDesc(post)
+      article.coast-story
+        if post.cover && theme.cover.index_enable
+          a.story-cover(href=link aria-label=post.title)
+            if post.cover_type === 'img'
+              img(src=url_for(post.cover) alt="")
+            else
+              span(style='background:' + post.cover)
+        .story-copy
+          .story-meta
+            each category in post.categories.data
+              a(href=url_for(category.path))= category.name
+            time(datetime=date_xml(post.date))= date(post.date, 'YYYY.MM.DD')
+          h3
+            a(href=link)= post.title || _p('no_title')
+          if summary
+            p= summary
+          a.story-read(href=link) 阅读全文
+            span(aria-hidden="true") →
+    include ./includes/pagination.pug
