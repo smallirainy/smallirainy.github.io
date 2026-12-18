@@ -17,4 +17,4 @@
 ——————————————————————————————————————————————
 #### wan               shi                   da                 ji              
 
-              ![GOODLUCK](/images/lantern.jpg)
+              ![GOODLUCK](source/images/lantern.jpg)
