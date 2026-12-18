@@ -1,3 +1,6 @@
+---
+title: 第一篇碎碎念
+---
 ## 写了很多没保存下来……
 
 总之，希望agent项目能尽早做出来吧,  
@@ -17,4 +20,4 @@
 ——————————————————————————————————————————————
 #### wan               shi                   da                 ji              
 
-              ![GOODLUCK](source/images/lantern.jpg)
+![GOODLUCK](source/images/lantern.jpg)
