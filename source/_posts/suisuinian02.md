@@ -1,10 +1,9 @@
 ---
+title: 碎碎念第二期
 
-title:碎碎念第二期
+date: 2026-12-19 19:32:00
 
-date:2026-12-19 19:32:00
-
-categories:生活随笔
+categories: 生活随笔
 
 cover: /images/reversed_stars.jpg
 
@@ -51,7 +50,5 @@ description: 晚上来的很快，外面很冷，教室里很暖。
 
 
 <em><strong>"Birth , Death and Love are what human species define as the siginificance of life "____《西門》</strong></em>
-
-
 
 
