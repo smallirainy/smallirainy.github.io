@@ -3,6 +3,10 @@ notes:
   - date: '2026-12-18'
     text: '总之，希望 Agent 项目能尽早做出来吧。'
     link: /2026/12/18/suisuinian/
+    
+  - date: '2026-12-19'
+    text: '晚上来的很快，外面很冷，教室里很暖。'
+    link: /2026/12/19/suisuinian02/
 project:
   title: Travel Agent
   description: 输入一句旅行需求，生成包含目的地、天数、预算和地点的旅行计划。
