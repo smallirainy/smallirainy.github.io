@@ -1,0 +1,69 @@
+extends includes/layout.pug
+
+block content
+  - const { project, skills, interests, milestones } = site.data.coast
+  - const activity = site.data.activity
+  - const profile = theme.aside.card_author.button.link
+  #coast-about.nc
+    section.bio-card.identity
+      img(src=url_for(theme.avatar.img) width="112" height="112" alt=config.author)
+      div
+        h2= page.title_intro
+          span= config.author
+        p= page.intro
+        a(href=profile target="_blank" rel="noopener")
+          i.fab.fa-github(aria-hidden="true")
+          |  @smallirainy ↗
+    section.bio-card.stack
+      h2 学习手记
+      p 记下学过的技术和踩过的坑。
+      .stack-list
+        each tech in skills
+          span
+            i(class=tech[1] aria-hidden="true")
+            = tech[0]
+    if activity
+      section.bio-card.calendar
+        .calendar-title
+          h2
+            i.fab.fa-github(aria-hidden="true")
+            | GitHub 贡献
+          a(href=profile target="_blank" rel="noopener")= activity.counts.reduce((a,b) => a+b,0) + ' 次贡献 ↗'
+        .contributions(role="img" aria-label="最近 52 周的 GitHub 每日贡献次数")
+          each count, index in activity.counts
+            - const stamp = new Date(Date.parse(activity.start) + index * 86400000).toISOString().slice(0,10)
+            i(data-level=count > 7 ? 4 : count > 3 ? 3 : count > 1 ? 2 : count title=stamp + ' · ' + count + ' 次')
+        .calendar-info
+          span= activity.start + ' — ' + activity.end
+          span.key 少
+            each level in [0,1,2,3,4]
+              i(data-level=level)
+            | 多
+    if project
+      a.bio-card.voyage(href=project.link target="_blank" rel="noopener")
+        .bio-label
+          i.fa-regular.fa-compass(aria-hidden="true")
+          | 最近在做
+        h2= project.title
+          span(aria-hidden="true") ↗
+        p= project.description
+        .tool-list= project.tools.join(' · ')
+    section.bio-card.interests
+      h2 感兴趣的方向
+      .topics
+        each interest in interests
+          span= interest
+      a(href=url_for('/notes/')) 看看我的碎碎念 →
+    section.bio-card.history
+      h2 博客足迹
+      each item in milestones
+        a(href=url_for(item[2]))
+          time= item[0]
+          span= item[1]
+    section.bio-card.motto
+      h2= config.subtitle
+      p= theme.aside.card_author.description
+    .site-details!= page.content
+    if page.comments !== false && theme.comments.use
+      - var commentsJsLoad = true
+      !=partial('includes/third-party/comments/index', {}, {cache: true})

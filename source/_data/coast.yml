@@ -1,0 +1,20 @@
+# 最新的动态写在前面，日期用引号括起。link 可省略。
+notes:
+  - date: '2026-12-18'
+    text: '总之，希望 Agent 项目能尽早做出来吧。'
+    link: /2026/12/18/suisuinian/
+project:
+  title: Travel Agent
+  description: 输入一句旅行需求，生成包含目的地、天数、预算和地点的旅行计划。
+  link: https://github.com/smallirainy/travel_agent
+  tools: [Python, Pydantic]
+skills:
+  - [Java, fab fa-java]
+  - [MySQL, fas fa-database]
+  - [Python, fab fa-python]
+  - [Git, fab fa-git-alt]
+interests: [后端开发, 数据库, 软件工程, 旅行规划助手]
+milestones:
+  - ['2026.06', '在 GitHub Pages 搭起博客', '/2026/06/07/hello-world/']
+  - ['2026.12', '写下第一篇碎碎念', '/2026/12/18/suisuinian/']
+  - ['2026.12', '给无垠之海换上靛蓝色', 'https://github.com/smallirainy/smallirainy.github.io/commit/eec7db92d96eeed83d76cc60328d035601268ad0']

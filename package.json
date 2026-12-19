@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "build": "hexo generate",
+    "activity": "node tools/activity.mjs",
     "clean": "hexo clean",
     "deploy": "hexo deploy",
     "preview": "hexo server -i 127.0.0.1 -p 4000 --preview",

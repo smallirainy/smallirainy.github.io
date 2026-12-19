@@ -1,0 +1,13 @@
+extends includes/layout.pug
+
+block content
+  #coast-notes.nc
+    each item in site.data.coast.notes
+      article.note-entry
+        time(datetime=item.date)= item.date.replaceAll('-', '.')
+        p= item.text
+        if item.link
+          a(href=url_for(item.link)) 读原文 →
+    if !site.data.coast.notes.length
+      p 还没有碎碎念。
+    a.notes-back(href=url_for('/')) ← 回到首页

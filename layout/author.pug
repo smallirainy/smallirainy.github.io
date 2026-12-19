@@ -12,3 +12,11 @@ if theme.aside.card_author.enable
         a(href=authorCard.button.link target="_blank" rel="noopener noreferrer")
           i(class=authorCard.button.icon aria-hidden="true")
           = authorCard.button.text
+  if site.data.coast.project
+    - const project = site.data.coast.project
+    a.card-widget.project-link(href=project.link target="_blank" rel="noopener noreferrer")
+      span
+        i.fa-regular.fa-compass(aria-hidden="true")
+        | 最近在做
+      strong= project.title
+      small(aria-hidden="true") ↗

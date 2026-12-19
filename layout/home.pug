@@ -2,6 +2,14 @@ extends includes/layout.pug
 
 block content
   #recent-posts.coast-feed.nc
+    - const latest = site.data.coast.notes[0]
+    if latest && page.current === 1
+      a.note-strip(href=url_for('/notes/'))
+        strong
+          i.fa-regular.fa-comment-dots(aria-hidden="true")
+          | 碎碎念
+        span= latest.text
+        i.fa-solid.fa-arrow-right(aria-hidden="true")
     .feed-heading
       h2
         svg(width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true")
@@ -9,6 +17,11 @@ block content
         | 最新文章
       a(href=url_for(config.archive_dir + '/')) 全部归档
         span(aria-hidden="true") ↗
+    if site.categories.length > 1
+      nav.coast-topics(aria-label="文章分类")
+        each category in site.categories.sort('length', -1).limit(6).data
+          if category.length
+            a(href=url_for(category.path))= category.name
     each post in page.posts.data
       - const link = url_for(post.link || post.path)
       - const summary = postDesc(post)

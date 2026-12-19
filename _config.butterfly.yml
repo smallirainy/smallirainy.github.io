@@ -19,6 +19,7 @@ nav:
 
 menu:
   首页: / || fas fa-home
+  碎碎念: /notes/ || fas fa-comment-dots
   归档: /archives/ || fas fa-archive
   关于: /about/ || fas fa-heart
 
@@ -28,8 +29,8 @@ menu:
 
 code_blocks:
   # Code block theme: darker / pale night / light / ocean / false
-  theme: light
-  macStyle: false
+  theme: ocean
+  macStyle: true
   # Code block height limit (unit: px)
   height_limit: false
   word_wrap: false
@@ -383,11 +384,12 @@ readmode: true
 darkmode:
   enable: true
   # Toggle Button to switch dark/light mode
-  button: true
+  button: false
   # Switch dark/light mode automatically
   # autoChangeMode: 1  Following System Settings, if the system doesn't support dark mode, it will switch dark mode between 6 pm to 6 am
   # autoChangeMode: 2  Switch dark mode between 6 pm to 6 am
   # autoChangeMode: false
+  # System preference and manual overrides are handled by journal.js.
   autoChangeMode: false
   # Set the light mode time. The value is between 0 and 24. If not set, the default value is 6 and 18
   start:
@@ -407,7 +409,7 @@ rightside_item_order:
   show:
 
 # Animation for the bottom right config button
-rightside_config_animation: true
+rightside_config_animation: false
 
 # --------------------------------------
 # Global Settings
@@ -428,9 +430,9 @@ copy:
     enable: false
     limit_count: 150
 
-# Need to install the hexo-wordcount plugin
+# Reading helpers are registered in scripts/coast.js
 wordcount:
-  enable: false
+  enable: true
   # Display the word count of the article in post meta
   post_wordcount: true
   # Display the time to read the article in post meta
@@ -476,7 +478,7 @@ search:
   # Choose: algolia_search / local_search / docsearch
   # leave it empty if you don't need search
   use: local_search
-  placeholder:
+  placeholder: 搜索文章标题和正文
 
   # Algolia Search
   algolia_search:
@@ -973,7 +975,7 @@ note:
   #  - disabled  disable all CSS styles import of note tag.
   style: flat
   icons: true
-  border_radius: 3
+  border_radius: 12
   # Offset lighter of background in % for modern and flat styles (modern: -12 | 12; flat: -18 | 6).
   # Offset also applied to label tag variables. This option can work with disabled note tag.
   light_bg_offset: 0
@@ -1059,8 +1061,11 @@ css_prefix: true
 inject:
   head:
     - <link rel="stylesheet" href="/css/coast.css">
+    - <link rel="stylesheet" href="/css/journal.css">
+    - >-
+      <script>if (!btf.saveToLocal.get('theme') && matchMedia('(prefers-color-scheme: dark)').matches) btf.activateDarkMode()</script>
   bottom:
-    # - <script src="xxxx"></script>
+    - <script src="/js/journal.js" defer></script>
 
 # CDN Settings
 # Don't modify the following settings unless you know how they work

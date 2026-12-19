@@ -14,6 +14,28 @@ hexo.extend.filter.register('before_generate', () => {
   const view = name => fs.readFileSync(path.join(hexo.base_dir, 'layout', name + '.pug'), 'utf8')
   hexo.theme.setView('index.pug', view('home'))
   hexo.theme.setView('includes/widget/card_author.pug', view('author'))
+  hexo.theme.setView('coast-about.pug', view('about'))
+  hexo.theme.setView('coast-notes.pug', view('notes'))
+  if (hexo.theme.config.comments.use?.[0] === 'Twikoo') {
+    hexo.theme.setView('includes/third-party/comments/twikoo.pug', view('comments'))
+  }
+})
+
+// Count Han characters and other words separately, excluding highlight line numbers.
+function readingStats (html) {
+  const text = html.replace(/<td class="gutter">[\s\S]*?<\/td>/g, '').replace(/<[^>]+>/g, ' ')
+    .replace(/&(?:#\d+|#x[\da-f]+|\w+);/gi, ' ')
+  const cn = (text.match(/\p{Script=Han}/gu) || []).length
+  const en = (text.replace(/\p{Script=Han}/gu, ' ').match(/[\p{L}\p{N}]+/gu) || []).length
+  return { cn, en }
+}
+hexo.extend.helper.register('wordcount', html => {
+  const { cn, en } = readingStats(html)
+  return cn + en
+})
+hexo.extend.helper.register('min2read', (html, speed) => {
+  const { cn, en } = readingStats(html)
+  return Math.max(1, Math.ceil(cn / speed.cn + en / speed.en))
 })
 
 // Render a static subtitle without Butterfly's Typed.js teardown on PJAX navigation.
